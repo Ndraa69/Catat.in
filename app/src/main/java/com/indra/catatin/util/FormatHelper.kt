@@ -15,7 +15,7 @@ import java.util.Locale
 object FormatHelper {
 
     private val localeId: Locale = Locale.forLanguageTag("id-ID")
-    private val zoneId: ZoneId = ZoneId.systemDefault()
+    private val zoneId: ZoneId get() = ZoneId.systemDefault()
 
     private val tanggalLengkapFormatter = DateTimeFormatter.ofPattern("dd MMM yyyy", localeId)
     private val tanggalHeaderFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMM yyyy", localeId)
@@ -29,8 +29,8 @@ object FormatHelper {
             maximumFractionDigits = 0
             minimumFractionDigits = 0
         }
-        val prefix = if (nominal < 0) "-Rp " else "Rp "
-        return prefix + formatter.format(kotlin.math.abs(nominal))
+        val angka = formatter.format(nominal)
+        return if (nominal < 0) "-Rp " + angka.removePrefix("-") else "Rp $angka"
     }
 
     /**

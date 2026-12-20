@@ -9,9 +9,6 @@ import com.indra.catatin.data.local.dao.KategoriDao
 import com.indra.catatin.data.local.dao.TransaksiDao
 import com.indra.catatin.data.local.entity.KategoriEntity
 import com.indra.catatin.data.local.entity.TransaksiEntity
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 @Database(
     entities = [KategoriEntity::class, TransaksiEntity::class],
@@ -29,6 +26,7 @@ abstract class CatatinDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): CatatinDatabase {
             return INSTANCE ?: synchronized(this) {
+                INSTANCE?.let { return@synchronized it }
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     CatatinDatabase::class.java,
@@ -42,17 +40,21 @@ abstract class CatatinDatabase : RoomDatabase() {
         }
 
         private class DatabaseCallback : Callback() {
-            override fun onCreate(db: SupportSQLiteDatabase) {
-                super.onCreate(db)
-                INSTANCE?.let { database ->
-                    CoroutineScope(Dispatchers.IO).launch {
-                        populateKategoriBawaan(database.kategoriDao())
-                    }
+            override fun onOpen(db: SupportSQLiteDatabase) {
+                super.onOpen(db)
+                // Isi sinkron sebelum DAO membaca data; juga melengkapi instalasi lama yang kosong.
+                db.beginTransaction()
+                try {
+                    populateKategoriBawaan(db)
+                    db.setTransactionSuccessful()
+                } finally {
+                    db.endTransaction()
                 }
             }
         }
 
-        private suspend fun populateKategoriBawaan(kategoriDao: KategoriDao) {
+        // Daftar yang telah ada di commit pengguna; masih provisional sampai riset pengguna selesai.
+        private fun populateKategoriBawaan(db: SupportSQLiteDatabase) {
             val daftarBawaan = listOf(
                 // Kategori Pengeluaran Bawaan
                 KategoriEntity(nama = "Makanan & Minuman", jenis = "PENGELUARAN", ikon = "restaurant", isBawaan = true),
@@ -68,7 +70,14 @@ abstract class CatatinDatabase : RoomDatabase() {
                 KategoriEntity(nama = "Usaha / Freelance", jenis = "PEMASUKAN", ikon = "work", isBawaan = true),
                 KategoriEntity(nama = "Lainnya", jenis = "PEMASUKAN", ikon = "category", isBawaan = true)
             )
-            kategoriDao.insertAll(daftarBawaan)
+            daftarBawaan.forEach { kategori ->
+                db.execSQL(
+                    "INSERT INTO kategori (nama, jenis, ikon, isBawaan) " +
+                        "SELECT ?, ?, ?, 1 WHERE NOT EXISTS " +
+                        "(SELECT 1 FROM kategori WHERE nama = ? AND jenis = ? AND isBawaan = 1)",
+                    arrayOf(kategori.nama, kategori.jenis, kategori.ikon, kategori.nama, kategori.jenis)
+                )
+            }
         }
     }
 }

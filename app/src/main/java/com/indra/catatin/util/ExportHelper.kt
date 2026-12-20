@@ -9,8 +9,8 @@ import java.time.format.DateTimeFormatter
 
 object ExportHelper {
 
-    private val isoDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-        .withZone(ZoneId.systemDefault())
+    private val isoDateFormatter: DateTimeFormatter
+        get() = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault())
 
     fun generateCsv(
         saldoAwal: Long,
@@ -60,7 +60,7 @@ object ExportHelper {
     }
 
     private fun escapeCsv(value: String): String {
-        val needsQuotes = value.contains(",") || value.contains("\"") || value.contains("\n")
+        val needsQuotes = value.contains(",") || value.contains("\"") || value.contains("\n") || value.contains("\r")
         return if (needsQuotes) {
             "\"${value.replace("\"", "\"\"")}\""
         } else {

@@ -3,6 +3,7 @@ package com.indra.catatin.ui.navigation
 sealed class Screen(val route: String) {
     data object Onboarding : Screen("onboarding")
     data object Home : Screen("home")
+    data object Riwayat : Screen("riwayat")
     data object KelolaKategori : Screen("kelola_kategori")
     data object Pengaturan : Screen("pengaturan")
 

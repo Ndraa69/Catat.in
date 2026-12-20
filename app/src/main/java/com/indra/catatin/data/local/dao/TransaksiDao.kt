@@ -26,12 +26,12 @@ interface TransaksiDao {
     @Query("SELECT * FROM transaksi ORDER BY tanggal DESC, id DESC")
     suspend fun getAllTransaksiOnce(): List<TransaksiDenganKategori>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertTransaksi(transaksi: TransaksiEntity): Long
 
     @Update
-    suspend fun updateTransaksi(transaksi: TransaksiEntity)
+    suspend fun updateTransaksi(transaksi: TransaksiEntity): Int
 
     @Delete
-    suspend fun deleteTransaksi(transaksi: TransaksiEntity)
+    suspend fun deleteTransaksi(transaksi: TransaksiEntity): Int
 }
