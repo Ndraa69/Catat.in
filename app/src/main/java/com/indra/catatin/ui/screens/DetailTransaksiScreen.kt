@@ -36,11 +36,11 @@ fun DetailTransaksiScreen(id: Long, state: CatatinUiState, model: CatatinViewMod
             }
             Panel(Modifier.fillMaxWidth()) {
                 DetailField("Jenis", jenisLabel(t.jenis))
-                HorizontalDivider(color = BorderSubtle, modifier = Modifier.padding(vertical = 12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
                 DetailField("Kategori", item.kategori.nama)
-                HorizontalDivider(color = BorderSubtle, modifier = Modifier.padding(vertical = 12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
                 DetailField("Tanggal", FormatHelper.formatTanggalPendek(t.tanggal))
-                HorizontalDivider(color = BorderSubtle, modifier = Modifier.padding(vertical = 12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
                 DetailField("Keterangan", t.keterangan ?: "—")
             }
             message?.let { Text(it, color = RedExpense) }
@@ -63,7 +63,7 @@ fun DetailTransaksiScreen(id: Long, state: CatatinUiState, model: CatatinViewMod
 
 @Composable
 private fun DetailField(label: String, value: String) {
-    Text(label, style = MaterialTheme.typography.labelMedium, color = TextSecondary)
+    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(Modifier.height(4.dp))
     Text(value, fontWeight = FontWeight.Medium)
 }

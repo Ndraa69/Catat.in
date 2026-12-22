@@ -1,17 +1,19 @@
 package com.indra.catatin.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.indra.catatin.R
 import com.indra.catatin.ui.theme.*
 import com.indra.catatin.ui.viewmodel.CatatinViewModel
 import kotlinx.coroutines.launch
@@ -34,18 +36,21 @@ fun OnboardingScreen(model: CatatinViewModel) {
     }
     Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(28.dp))
-        Surface(shape = cardShape, color = EmeraldLightContainer) {
-            Icon(Icons.Rounded.AccountBalanceWallet, null, tint = EmeraldDark, modifier = Modifier.padding(20.dp).size(45.dp))
-        }
+        Image(
+            painter = painterResource(id = R.drawable.green_wallet_logo),
+            contentDescription = "Logo Catat.in",
+            modifier = Modifier.size(112.dp),
+            contentScale = ContentScale.Fit
+        )
         Spacer(Modifier.height(18.dp))
         Text("Selamat datang di Catat.in", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
-        Text("Catat pemasukan dan pengeluaran, lalu pantau saldo berdasarkan catatan lokalmu.", color = TextSecondary)
+        Text("Catat pemasukan dan pengeluaran, lalu pantau saldo berdasarkan catatan lokalmu.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(28.dp))
         Panel(Modifier.fillMaxWidth()) {
             Text("Saldo Awal", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
-            Text("Masukkan saldo yang kamu miliki saat mulai menggunakan Catat.in.", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            Text("Masukkan saldo yang kamu miliki saat mulai menggunakan Catat.in.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(16.dp))
             NominalField(saldo, { saldo = digitInput(it) }, label = "Saldo Awal", error = error)
         }

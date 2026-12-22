@@ -71,9 +71,23 @@ fun PengaturanScreen(state: CatatinUiState, model: CatatinViewModel) {
                     }
                 }
                 Panel(Modifier.fillMaxWidth()) {
+                    Text("Tampilan Aplikasi", fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(6.dp))
+                    Text("Pilih tema yang nyaman digunakan. Pilihan akan disimpan di perangkat.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(if (state.darkMode) "Mode gelap" else "Mode terang", fontWeight = FontWeight.Medium)
+                            Text(if (state.darkMode) "Latar gelap untuk penggunaan minim cahaya." else "Latar terang dengan tampilan bersih.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        }
+                        Switch(checked = state.darkMode, onCheckedChange = { enabled ->
+                            scope.launch { performAction({ scope.launch { snackbar.showSnackbar("Gagal mengubah tema: $it") } }) { model.updateDarkMode(enabled) } }
+                        })
+                    }
+                }
+                Panel(Modifier.fillMaxWidth()) {
                     Text("Ekspor Data Transaksi", fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(8.dp))
-                    Text("Simpan cadangan transaksi ke folder Downloads atau penyimpanan internal perangkat.", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                    Text("Simpan cadangan transaksi ke folder Downloads atau penyimpanan internal perangkat.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(16.dp))
                     OutlinedButton(onClick = {
                         exportBusy = true
@@ -88,7 +102,7 @@ fun PengaturanScreen(state: CatatinUiState, model: CatatinViewModel) {
                     Text("Tentang Catat.in", fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(8.dp))
                     Text("Versi $version", style = MaterialTheme.typography.bodyMedium)
-                    Text("Seluruh data disimpan secara lokal pada perangkat. Aplikasi dapat digunakan tanpa internet.", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                    Text("Seluruh data disimpan secara lokal pada perangkat. Aplikasi dapat digunakan tanpa internet.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

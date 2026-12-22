@@ -65,11 +65,11 @@ fun RiwayatScreen(state: CatatinUiState, onDetail: (Long) -> Unit) {
             }
             if (grouped.isEmpty()) item { EmptyStateView(text = if (state.transaksiList.isEmpty()) "Belum ada transaksi" else "Tidak ada transaksi sesuai filter") }
             else grouped.forEach { (date, entries) ->
-                item(key = "date-$date") { Text(FormatHelper.formatTanggalHeader(entries.first().transaksi.tanggal), fontWeight = FontWeight.SemiBold, color = TextSecondary, style = MaterialTheme.typography.bodyMedium) }
+                item(key = "date-$date") { Text(FormatHelper.formatTanggalHeader(entries.first().transaksi.tanggal), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
                 item(key = "group-$date") {
                     Panel(Modifier.fillMaxWidth()) {
                         entries.forEachIndexed { index, row ->
-                            if (index > 0) HorizontalDivider(color = BorderSubtle)
+                            if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                             TransactionRow(row, { onDetail(row.transaksi.id) }, showDate = false)
                         }
                     }

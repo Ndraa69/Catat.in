@@ -24,6 +24,7 @@ const val PENGELUARAN = "PENGELUARAN"
 data class CatatinUiState(
     val isLoading: Boolean = true,
     val sudahOnboarding: Boolean = false,
+    val darkMode: Boolean = false,
     val saldoAwal: Long = 0L,
     val totalPemasukan: Long = 0L,
     val totalPengeluaran: Long = 0L,
@@ -48,6 +49,7 @@ class CatatinViewModel(
         CatatinUiState(
             isLoading = false,
             sudahOnboarding = prefs.sudahOnboarding,
+            darkMode = prefs.darkMode,
             saldoAwal = prefs.saldoAwal,
             totalPemasukan = arusKas.pemasukan,
             totalPengeluaran = arusKas.pengeluaran,
@@ -61,6 +63,7 @@ class CatatinViewModel(
 
     // Suspend agar UI baru berpindah setelah operasi berhasil, bukan sebelum database selesai menyimpan.
     suspend fun simpanOnboarding(saldoAwal: Long) = userPrefs.simpanOnboarding(saldoAwal)
+    suspend fun updateDarkMode(enabled: Boolean) = userPrefs.updateDarkMode(enabled)
     suspend fun updateSaldoAwal(saldoBaru: Long) {
         validateBalance(saldoBaru, transaksiDao.getAllTransaksiOnce())
         userPrefs.updateSaldoAwal(saldoBaru)

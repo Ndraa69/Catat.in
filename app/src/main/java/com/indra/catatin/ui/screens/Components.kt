@@ -41,7 +41,7 @@ internal fun PageHeader(title: String, subtitle: String? = null, onBack: (() -> 
         if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, "Kembali") }
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         end?.invoke()
     }
@@ -49,7 +49,7 @@ internal fun PageHeader(title: String, subtitle: String? = null, onBack: (() -> 
 
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier = modifier, shape = cardShape, colors = CardDefaults.cardColors(containerColor = CardSurface)) {
+    Card(modifier = modifier, shape = cardShape, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(16.dp), content = content)
     }
 }
@@ -72,7 +72,7 @@ internal fun TransactionRow(item: TransaksiDenganKategori, onClick: () -> Unit, 
         Column(Modifier.weight(1f)) {
             Text(item.kategori.nama, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val sub = listOfNotNull(if (showDate) FormatHelper.formatTanggalPendek(t.tanggal) else null, t.keterangan).joinToString(" · ")
-            if (sub.isNotBlank()) Text(sub, color = TextSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (sub.isNotBlank()) Text(sub, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text((if (t.jenis == PEMASUKAN) "+" else "−") + FormatHelper.formatRupiah(t.nominal),
             color = jenisColor(t.jenis), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
@@ -105,7 +105,7 @@ internal fun ChoiceField(label: String, selected: String, options: List<Pair<Str
             OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-                border = androidx.compose.foundation.BorderStroke(1.dp, if (error != null) RedExpense else BorderSubtle)) {
+                border = androidx.compose.foundation.BorderStroke(1.dp, if (error != null) RedExpense else MaterialTheme.colorScheme.outline)) {
                 Text(selected, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Icon(Icons.Rounded.KeyboardArrowDown, "Buka pilihan")
             }
@@ -136,7 +136,7 @@ internal fun EmptyStateView(onAdd: (() -> Unit)? = null, text: String = "Belum a
             Icon(Icons.Rounded.AccountBalanceWallet, null, tint = EmeraldPrimary, modifier = Modifier.size(44.dp))
             Text(text, fontWeight = FontWeight.SemiBold)
             if (onAdd != null) {
-                Text("Mulai catat pemasukan atau pengeluaran pertamamu.", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                Text("Mulai catat pemasukan atau pengeluaran pertamamu.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 Button(onClick = onAdd) { Text("Catat transaksi pertama") }
             }
         }

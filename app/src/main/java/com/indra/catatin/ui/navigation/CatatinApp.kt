@@ -81,7 +81,7 @@ fun CatatinApp(model: CatatinViewModel) {
             composable(Screen.Riwayat.route) {
                 RiwayatScreen(state) { nav.navigate(Screen.DetailTransaksi.createRoute(it)) }
             }
-            composable(Screen.KelolaKategori.route) { KategoriScreen(state, model) }
+            composable(Screen.KelolaKategori.route) { KategoriScreen(state, model) { id -> nav.navigate(Screen.DetailTransaksi.createRoute(id)) } }
             composable(Screen.Pengaturan.route) { PengaturanScreen(state, model) }
             composable(Screen.TambahEditTransaksi.route, arguments = listOf(navArgument("transaksiId") {
                 type = NavType.LongType; defaultValue = -1L

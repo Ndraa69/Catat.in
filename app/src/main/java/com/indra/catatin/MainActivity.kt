@@ -8,6 +8,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.getValue
 import com.indra.catatin.ui.navigation.CatatinApp
 import com.indra.catatin.ui.theme.CatatinTheme
 import com.indra.catatin.ui.viewmodel.CatatinViewModel
@@ -24,8 +26,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CatatinTheme {
-                val model: CatatinViewModel = viewModel(factory = CatatinViewModelFactory(applicationContext))
+            val model: CatatinViewModel = viewModel(factory = CatatinViewModelFactory(applicationContext))
+            val state by model.uiState.collectAsStateWithLifecycle()
+            CatatinTheme(darkTheme = state.darkMode) {
                 CatatinApp(model)
             }
         }
