@@ -344,18 +344,6 @@ gradlew.bat :app:assembleDebug
 
 ---
 
-## Pengujian dan Validasi
-
-Project menyediakan dokumentasi pengujian pada:
-
-- [`docs/PENGUJIAN.md`](docs/PENGUJIAN.md) — skenario pengujian dan kriteria penerimaan.
-- [`docs/VALIDASI_PENGGUNA.md`](docs/VALIDASI_PENGGUNA.md) — panduan validasi kebutuhan pengguna.
-- [`docs/PRD_2.1.md`](docs/PRD_2.1.md) — product requirements document.
-
-**Status riset pengguna:** wawancara pengguna yang disyaratkan dalam PRD belum dilakukan berdasarkan dokumentasi project. Karena itu, kebutuhan target pengguna dan daftar kategori bawaan masih perlu divalidasi melalui wawancara atau pengujian langsung dengan calon pengguna. Jangan menganggap asumsi desain sebagai hasil riset empiris.
-
----
-
 ## Rencana Pengembangan
 
 Beberapa area yang dapat dikembangkan pada iterasi berikutnya:
